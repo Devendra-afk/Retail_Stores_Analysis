@@ -40,7 +40,7 @@ The interactive Power BI report is structured into 4 decision-focused pages, mod
 ---
 
 ### Page 2: Product & Brand Performance
-*Top 10 revenue-generating SKUs, brand margin efficiency matrix, cocoa percentage tier analysis, and package weight distribution.*
+*Top 10 revenue-generating SKUs, brand revenue vs. profit comparison, package weight distribution, and cocoa percentage tier analysis.*
 ![Product Performance](screenshots/02_product_performance.png)
 
 ---
@@ -52,7 +52,7 @@ The interactive Power BI report is structured into 4 decision-focused pages, mod
 ---
 
 ### Page 4: Sales Trends & Seasonality
-*Day-of-week revenue variance, holiday uplift analysis (Christmas and Thanksgiving), and year-over-year monthly growth trajectories.*
+*Day-of-week average daily revenue, weekday vs. weekend daily revenue split, annual profit per store by store type (2023 vs 2024), and annual operating profit totals.*
 ![Sales Trends and Seasonality](screenshots/04_sales_trends.png)
 
 ---
@@ -64,7 +64,7 @@ The interactive Power BI report is structured into 4 decision-focused pages, mod
 | **Database Engine** | **MySQL 8.0** | DDL schema design, staging architecture, constraints, indexing, and business querying with CTEs and window functions (`RANK`, `ROW_NUMBER`, `LAG`). |
 | **Exploratory Analytics** | **Python 3.11 / Pandas / NumPy** | Data ingestion, mathematical formula validation, statistical distributions, and hypothesis testing. |
 | **Data Visualization** | **Matplotlib / Seaborn** | Publication-grade statistical plots, formatting engines, and chart interpretations. |
-| **Business Intelligence** | **Microsoft Power BI Desktop** | Star schema relationship architecture, VertiPaq tabular modeling, 23 reusable DAX measures. |
+| **Business Intelligence** | **Microsoft Power BI Desktop** | Star schema relationship architecture, VertiPaq tabular modeling, 24 reusable DAX measures. |
 | **ETL & Data Prep** | **Power Query (M)** | Type safety enforcement, portable data-source configuration, and orphan key mitigation. |
 | **Version Control** | **Git / GitHub** | Reproducible project structure, documentation, and version control. |
 
@@ -92,11 +92,11 @@ Retail_Stores_Analysis/
 │
 ├── powerbi/
 │   ├── DAX_Measures.md                 # 23 DAX measures with verified benchmarks
-│   ├── Retail_Stores_Sales_Analysis.pbip  # Power BI Project definition file
-│   ├── Retail_Stores_Sales_Analysis.pbit  # Portable Power BI Template file
-│   ├── Retail_Stores_Sales_Analysis.pbix  # Standalone Power BI Report
-│   ├── Retail_Stores_Sales_Analysis.Report/   # PBIP report layout and visual containers
-│   └── Retail_Stores_Sales_Analysis.Dataset/  # PBIP Tabular Model definitions (model.bim)
+│   ├── Retail_Store_Analysis.pbip         # Power BI Project definition file
+│   ├── Retail_Store_Analysis.pbit         # Portable Power BI Template file
+│   ├── Retail_Store_Analysis.pbix         # Standalone Power BI Report
+│   ├── Retail_Store_Analysis.Report/      # PBIP report layout and visual definitions (PBIR)
+│   └── Retail_Store_Analysis.SemanticModel/ # PBIP Semantic Model definitions (TMDL)
 │
 ├── python/
 │   └── notebooks/
@@ -192,7 +192,7 @@ jupyter notebook python/notebooks/01_sales_eda.ipynb
 ```
 
 ### 5. Open Power BI Dashboard
-Open `powerbi/Retail_Stores_Sales_Analysis.pbix` (or `Retail_Stores_Sales_Analysis.pbip`) in Microsoft Power BI Desktop to explore the interactive visual model and 23 DAX measures.
+Open `powerbi/Retail_Store_Analysis.pbix` (or `Retail_Store_Analysis.pbip`) in Microsoft Power BI Desktop to explore the interactive visual model and reusable DAX measures.
 
 ---
 

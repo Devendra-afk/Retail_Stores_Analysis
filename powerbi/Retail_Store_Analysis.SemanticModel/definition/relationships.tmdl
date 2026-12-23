@@ -1,0 +1,26 @@
+relationship b3ec2bab-dccb-4244-b251-9c2a85f83c70
+	joinOnDateBehavior: datePartOnly
+	fromColumn: calendar.date
+	toColumn: LocalDateTable_d2afcbd4-c39d-4450-ad35-6aebe3801d2f.Date
+
+relationship 384962de-cb8f-4081-bc0c-12c32b7f2eac
+	joinOnDateBehavior: datePartOnly
+	fromColumn: customers.join_date
+	toColumn: LocalDateTable_f4c7b0c3-9a4b-4064-b53b-3166f88c0f68.Date
+
+relationship AutoDetected_779e9f7c-e9ae-4a9d-8c7b-005c05839b4f
+	fromColumn: sales.customer_id
+	toColumn: customers.customer_id
+
+relationship AutoDetected_83eb6eab-487c-4449-9548-b006c44186f1
+	fromColumn: sales.store_id
+	toColumn: stores.store_id
+
+relationship d43226e6-e033-c26c-1cab-d91746e17f9e
+	fromColumn: sales.product_id
+	toColumn: products.product_id
+
+relationship 6e4aaf18-1365-a72d-284c-0116845a23c2
+	fromColumn: sales.order_date
+	toColumn: calendar.date
+

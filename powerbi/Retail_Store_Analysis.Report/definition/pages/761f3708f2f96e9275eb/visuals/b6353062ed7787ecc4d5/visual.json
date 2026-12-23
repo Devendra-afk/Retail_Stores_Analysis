@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "b6353062ed7787ecc4d5",
+  "position": {
+    "x": 18,
+    "y": 60,
+    "z": 4000,
+    "height": 36,
+    "width": 304,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Page : Executive Overview",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#a0d1ff"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

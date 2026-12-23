@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "6d1e5c5d9e06d94e39a0",
+  "position": {
+    "x": 0,
+    "y": 54,
+    "z": 3000,
+    "height": 36,
+    "width": 304,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Page : Product Performance",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#a0d1ff"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "bb66156a8db71d6052d6"
+}

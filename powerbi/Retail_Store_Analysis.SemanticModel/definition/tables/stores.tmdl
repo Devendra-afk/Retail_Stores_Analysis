@@ -1,0 +1,66 @@
+table stores
+	lineageTag: 5fc37dcc-b926-41d3-b6ae-1253895f25b5
+
+	column store_id
+		dataType: string
+		lineageTag: 497b07b6-99b1-42bf-a722-6f3116a60f31
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_name
+		dataType: string
+		lineageTag: d04b7e28-a026-44ac-a7b0-ab511c2c55df
+		summarizeBy: none
+		sourceColumn: store_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: fad56c7f-0162-40d8-be29-a4d50014be9b
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 857b4d6d-f654-448f-b4ef-ee71e2ecf7c9
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_type
+		dataType: string
+		lineageTag: 9fdbde30-95dc-416e-b4fb-64238726dd67
+		summarizeBy: none
+		sourceColumn: store_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Avg_revenue_productivity = DIVIDE([Total Revenue], DISTINCTCOUNT(stores[store_id]), 0)
+		lineageTag: 5a359aec-4c99-4712-abda-da47afe3eee2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition stores = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Study(Dev)\DA_Projects\Data\stores.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"store_id", type text}, {"store_name", type text}, {"city", type text}, {"country", type text}, {"store_type", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

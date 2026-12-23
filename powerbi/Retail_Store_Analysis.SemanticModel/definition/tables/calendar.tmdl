@@ -1,0 +1,112 @@
+table calendar
+	lineageTag: b8e5cf39-aed5-4d76-8de4-626b1d5b10a6
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 6795f0e9-296e-471b-a798-bd3da18e3144
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: b3ec2bab-dccb-4244-b251-9c2a85f83c70
+			defaultHierarchy: LocalDateTable_d2afcbd4-c39d-4450-ad35-6aebe3801d2f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c719461-8b70-4415-aa5d-76cce5cca185
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: 0eef57cb-d430-47c9-8282-b5369ee036c2
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = User
+
+	column day
+		dataType: int64
+		formatString: 0
+		lineageTag: 45b8cfed-0af9-4cc2-8a6b-4fd74a3986f7
+		summarizeBy: sum
+		sourceColumn: day
+
+		annotation SummarizationSetBy = Automatic
+
+	column week
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ab98280-3595-4a50-bb0e-89c79f2b1e8c
+		summarizeBy: sum
+		sourceColumn: week
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: ba3841ef-a080-4a05-8465-2579fcb5c61d
+		summarizeBy: sum
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: 75650a63-7442-473a-89b8-a7614452413a
+		summarizeBy: none
+		sourceColumn: day_name
+		sortByColumn: day_of_week
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: string
+		lineageTag: bd8e95e8-6ddc-4f9a-a9bc-8f06a1637783
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_name = FORMAT('calendar'[date],"Mmm")
+		lineageTag: a6605f5a-5995-4d4a-ba61-47fb3f4fc7f9
+		summarizeBy: none
+		sortByColumn: month
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition calendar = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Study(Dev)\DA_Projects\Data\calendar.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"year", Int64.Type}, {"month", Int64.Type}, {"day", Int64.Type}, {"week", Int64.Type}, {"day_of_week", Int64.Type}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Changed Type", "day_name", each if [day_of_week] = 0 then "Monday" else if [day_of_week] = 1 then "Tuesday" else if [day_of_week] = 2 then "Wednesday" else if [day_of_week] = 3 then "Thursday" else if [day_of_week] = 4 then "Friday" else if [day_of_week] = 5 then "Saturday" else if [day_of_week] = 6 then "Sunday" else "Wrong Input"),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Conditional Column",{{"day_name", type text}}),
+				    #"Added Conditional Column1" = Table.AddColumn(#"Changed Type1", "is_weekend", each if [day_of_week] >= 5 then "Weekend" else "Weekday"),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Conditional Column1",{{"is_weekend", type text}})
+				in
+				    #"Changed Type2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["calendar","customers","products","sales","stores","_Measures"]
+
+annotation PBI_ProTooling = ["TMDLView_Desktop","DevMode"]
+
+ref table calendar
+ref table DateTableTemplate_086ed89b-ee50-4ef9-985e-3418b6b8d4d3
+ref table LocalDateTable_d2afcbd4-c39d-4450-ad35-6aebe3801d2f
+ref table customers
+ref table LocalDateTable_f4c7b0c3-9a4b-4064-b53b-3166f88c0f68
+ref table products
+ref table sales
+ref table stores
+ref table _Measures
+
+ref cultureInfo en-US
+

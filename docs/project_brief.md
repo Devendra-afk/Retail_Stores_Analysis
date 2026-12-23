@@ -23,7 +23,7 @@ Retail leadership, merchandising category managers, store operations directors, 
 | **MySQL** | Database DDL creation, staging strategy, data quality auditing, referential integrity testing, and analytical querying using JOINs, CTEs, and window functions (`RANK`, `ROW_NUMBER`, `LAG`). |
 | **Python / Pandas / Seaborn** | Exploratory Data Analysis (EDA), distribution profiling, mathematical formula validation, and statistical visualization. |
 | **Power Query** | ETL pipeline, type enforcement, portable data-source loading, and dimensional modeling. |
-| **Power BI** | Star schema relationship architecture, 23 reusable DAX measures, and an interactive multi-page dashboard. |
+| **Power BI** | Star schema relationship architecture, 24 reusable DAX measures, and an interactive multi-page dashboard. |
 | **Git / GitHub** | Professional repository organization, documentation, version control, and reproducible project artifacts. |
 
 ## Completed Project Deliverables

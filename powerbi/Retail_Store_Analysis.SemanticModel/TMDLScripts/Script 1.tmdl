@@ -1,0 +1,144 @@
+createOrReplace
+
+	table _Measures
+		isHidden
+		lineageTag: e27fa948-9978-4386-9bb9-00b7fa850002
+
+		measure 'Total Revenue' = SUM(sales[revenue])
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: 14c6e4d4-f7da-4008-9c3c-871222f21700
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'Total Cost' = SUM(sales[cost])
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: fdcbff33-1a49-42c9-b33d-0a96479b7cc0
+
+		measure 'Total Profit' = SUM(sales[profit])
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: c40aadbf-fac4-4e79-b8f8-dd815e374b73
+
+		measure 'Total Quantity' = SUM(sales[quantity])
+			formatString: #,##0
+			lineageTag: 1d654607-878b-4b77-83d4-fbe0a2d26f36
+
+		measure 'Total Orders' = DISTINCTCOUNT(sales[order_id])
+			formatString: 0
+			lineageTag: efaec30f-055a-4fc0-a697-20aea245689c
+
+		measure 'Profit Margin %' = DIVIDE([Total Profit], [Total Revenue], 0)
+			formatString: 0.00%;-0.00%;0.00%
+			lineageTag: 3ff5b3a6-5193-4d20-8ea6-ba3eebf445f1
+
+		measure 'Average Order Value' = DIVIDE([Total Revenue], [Total Orders], 0)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: ed8c9b3c-e5bd-4a2b-a36b-dfc5327661c7
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'Average Selling Price' = DIVIDE([Total Revenue], [Total Quantity], 0)
+			formatString: 0.00
+			lineageTag: 5c22ff2e-f356-4095-bc15-a462a38ce325
+
+		measure 'Average Discount %' = AVERAGE(sales[discount])
+			formatString: 0.00%;-0.00%;0.00%
+			lineageTag: 39845707-189e-4fbe-93ed-33e364a66eb5
+
+		measure '2023 Revenue' = CALCULATE([Total Revenue], calendar[year] = 2023)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: 8ce31ac0-312e-40bb-967f-c4f27d9c3923
+
+		measure '2024 Revenue' = CALCULATE([Total Revenue], calendar[year] = 2024)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: 32f56707-dd70-4f05-880a-cd6582b557e5
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'YoY Revenue Growth $' = [2024 Revenue] - [2023 Revenue]
+			lineageTag: 98d15b00-2647-4706-bcf7-67bddc7113f0
+
+		measure 'YoY Revenue Growth %' = DIVIDE([YoY Revenue Growth $], [2023 Revenue], 0)
+			lineageTag: 3a15f6ae-c0e1-40c8-b4fb-1591890f974b
+
+		measure '2023 Profit' = CALCULATE([Total Profit], calendar[year] = 2023)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: 38ee905f-dbd0-4eae-a461-992fe0561b46
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure '2024 Profit' = CALCULATE([Total Profit], calendar[year] = 2024)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: 8d0eb232-05d3-4201-b52e-331dbac06f93
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'Revenue per Store' = DIVIDE([Total Revenue], DISTINCTCOUNT(stores[store_id]), 0)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: 22c51167-9f2b-401a-bbc1-f9fb4cc29ef5
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'Profit per Store' = DIVIDE([Total Profit], DISTINCTCOUNT(stores[store_id]), 0)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: ffbd48ba-736c-4d0e-bfe3-e402316cd9c8
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'Revenue per Customer' = DIVIDE([Total Revenue], DISTINCTCOUNT(customers[customer_id]), 0)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: 156c0929-8dc3-4e2e-b969-3702fedaf866
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'Orders per Customer' = DIVIDE([Total Orders], DISTINCTCOUNT(customers[customer_id]), 0)
+			formatString: 0.00
+			lineageTag: 74e02688-9d4d-46eb-a236-374e500d5ceb
+
+		measure 'Average Daily Revenue' = DIVIDE([Total Revenue], DISTINCTCOUNT(sales[order_date]), 0)
+			formatString: 0.00
+			lineageTag: a4fdd578-0992-4473-8b53-97019bc81f68
+
+		measure 'Average Daily Orders' = DIVIDE([Total Orders], DISTINCTCOUNT(sales[order_date]), 0)
+			formatString: 0.00
+			lineageTag: 976557ea-e739-4406-95d6-ab98ae16a1bf
+
+		measure 'Orphan Product Revenue' = CALCULATE([Total Revenue], sales[product_id] IN { "P0000", "P0201" })
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: 7d7455c2-05a1-41fe-9c77-3b10ed2a09a6
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'Catalog Product Revenue' = CALCULATE([Total Revenue], NOT(sales[product_id] IN { "P0000", "P0201" }))
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: adb7d366-b61f-4d15-8f76-eb1756decd86
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'Exact Revenue Label' = 
+			"Exact: " & FORMAT([Total Revenue], "$#,##0.00")
+
+		column Meaure_ID
+			dataType: int64
+			isHidden
+			formatString: 0
+			lineageTag: 45312f12-643d-4c52-9343-416f55b9cda0
+			summarizeBy: count
+			sourceColumn: Meaure_ID
+
+			changedProperty = IsHidden
+
+			annotation SummarizationSetBy = Automatic
+
+		partition _Measures = m
+			mode: import
+			source =
+					let
+					    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Meaure_ID = _t]),
+					    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Meaure_ID", Int64.Type}})
+					in
+					    #"Changed Type"
+
+		changedProperty = IsHidden
+
+		annotation PBI_ResultType = Table
+

@@ -1,0 +1,78 @@
+{
+  "name": "Custom",
+  "visualStyles": {
+    "lineChart": {
+      "Straight line": {
+        "valueAxis": [
+          {
+            "roundRange": true
+          }
+        ],
+        "categoryAxis": [
+          {
+            "roundRange": false,
+            "invertAxis": false,
+            "logAxisScale": false
+          }
+        ],
+        "general": [
+          {
+            "responsive": true
+          }
+        ],
+        "lineStyles": [
+          {
+            "showMarker": true,
+            "markerSize": 7
+          }
+        ],
+        "padding": [
+          {
+            "right": 10,
+            "left": 10,
+            "top": 10,
+            "bottom": 10
+          }
+        ],
+        "title": [
+          {
+            "show": false
+          }
+        ],
+        "actionButtonSection": [
+          {
+            "show": false
+          }
+        ],
+        "background": [
+          {
+            "show": true
+          }
+        ],
+        "border": [
+          {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.2
+                    }
+                  }
+                }
+              }
+            },
+            "radius": 3,
+            "width": 1
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ]
+      }
+    }
+  }
+}

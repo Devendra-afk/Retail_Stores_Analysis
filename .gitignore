@@ -20,3 +20,7 @@ Thumbs.db
 # Temporary exports and logs
 *.tmp
 *.log
+
+# Power BI Project local cache/settings
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

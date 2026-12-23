@@ -1,0 +1,97 @@
+table customers
+	lineageTag: 6fc7f56e-178c-4b4e-875a-199e28801eef
+
+	column customer_id
+		dataType: string
+		lineageTag: a12b2965-9adb-4922-b1f6-cec0acba1302
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column age
+		dataType: int64
+		formatString: 0
+		lineageTag: 70a76915-55fa-4436-8444-8283d4392041
+		summarizeBy: sum
+		sourceColumn: age
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: cb5817aa-42ff-4015-880f-2be225c499e9
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column loyalty_member
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b468072-2d2b-4cdb-85e2-e5ede808a115
+		summarizeBy: sum
+		sourceColumn: loyalty_member
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column join_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: aef67186-37cf-4e54-9f07-5473ba745695
+		summarizeBy: none
+		sourceColumn: join_date
+
+		variation Variation
+			isDefault
+			relationship: 384962de-cb8f-4081-bc0c-12c32b7f2eac
+			defaultHierarchy: LocalDateTable_f4c7b0c3-9a4b-4064-b53b-3166f88c0f68.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column age_group
+		dataType: string
+		lineageTag: 4c219fd6-3d30-40ee-be3d-1bc67253176b
+		summarizeBy: none
+		sourceColumn: age_group
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loyalty Member'
+		dataType: string
+		lineageTag: 8403ab3d-cb78-4ead-8d63-f1d213e5064b
+		summarizeBy: none
+		sourceColumn: Loyalty Member
+
+		annotation SummarizationSetBy = Automatic
+
+	partition customers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Study(Dev)\DA_Projects\Data\customers.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"customer_id", type text}, {"age", Int64.Type}, {"gender", type text}, {"loyalty_member", Int64.Type}, {"join_date", type date}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "age_group", each if [age] <=25 then "18-25"
+				else if [age] >25 and [age] <=35 then "26-35"
+				else if [age] >35 and [age] <=45 then "36-45"
+				else if [age] >45 and [age] <=55 then "46-55"
+				else "56-70"),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"age_group", type text}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Changed Type1", "Custom", each if [loyalty_member] = 1 then "Loyalty Member" else "Non-Member"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Conditional Column",{{"Custom", "Loyalty Member"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
